@@ -29,9 +29,11 @@ bool parse_port(char const *text, uint16_t *port, char const **protocol) {
   if (errno != 0 || end == text || text[0] == '-') {
     return false;
   }
+
   if (value == 0 || value > UINT16_MAX) {
     return false;
   }
+
   if (*end != '/' || end[1] == '\0') {
     return false;
   }
@@ -42,9 +44,9 @@ bool parse_port(char const *text, uint16_t *port, char const **protocol) {
 }
 
 int main(int argc, char *argv[]) {
-  bool const is_status = argc == 2 && strcmp(argv[1], "status") == 0;
-  bool const is_map = argc >= 2 && strcmp(argv[1], "map") == 0;
-  bool const is_release = argc == 3 && strcmp(argv[1], "release") == 0;
+  bool const is_status = (argc == 2) && (strcmp(argv[1], "status") == 0);
+  bool const is_map = (argc >= 2) && (strcmp(argv[1], "map") == 0);
+  bool const is_release = (argc == 3) && (strcmp(argv[1], "release") == 0);
   if (!is_status && !is_map && !is_release) {
     print_usage();
     return 2;
@@ -57,6 +59,7 @@ int main(int argc, char *argv[]) {
             strerror(-r));
     return EXIT_FAILURE;
   }
+
   int result;
   if (is_status) {
     result = status(bus);
@@ -66,5 +69,6 @@ int main(int argc, char *argv[]) {
     result = release(bus, argv[2]);
   }
   sd_bus_flush_close_unref(bus);
+
   return result;
 }
